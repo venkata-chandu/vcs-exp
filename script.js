@@ -13,6 +13,39 @@ function deleteLast() {
     display.value = display.value.slice(0, -1);
 }
 
+function scientific(operation) {
+    const number = Number(display.value);
+
+    if (display.value === "" || !Number.isFinite(number)) {
+        display.value = "Error";
+        return;
+    }
+
+    let result;
+
+    switch (operation) {
+        case "sin":
+            result = Math.sin(number * Math.PI / 180);
+            break;
+        case "cos":
+            result = Math.cos(number * Math.PI / 180);
+            break;
+        case "tan":
+            result = Math.tan(number * Math.PI / 180);
+            break;
+        case "sqrt":
+            result = Math.sqrt(number);
+            break;
+        case "square":
+            result = number * number;
+            break;
+    }
+
+    display.value = Number.isFinite(result)
+        ? Number(result.toFixed(8))
+        : "Error";
+}
+
 function calculate() {
     try {
         const expression = display.value;
@@ -27,7 +60,7 @@ function calculate() {
             throw new Error("Invalid calculation");
         }
 
-        display.value = result;
+        display.value = Number(result.toFixed(8));
     } catch (error) {
         display.value = "Error";
     }
